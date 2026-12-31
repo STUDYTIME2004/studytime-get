@@ -1,9 +1,9 @@
 <!doctype html>
-<html lang="en">
+<html lang="ar" dir="rtl">
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
-  <title>Get StudyTime</title>
+  <title>تحميل StudyTime</title>
   <meta name="theme-color" content="#4f46e5" />
   <meta name="apple-mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
@@ -19,7 +19,7 @@
       align-items: center;
       justify-content: center;
       padding: 20px;
-      font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Tahoma, sans-serif;
       background: #0f172a;
       color: #f8fafc;
     }
@@ -31,8 +31,18 @@
       border-radius: 22px;
       padding: 24px;
     }
-    .app-head { display: flex; align-items: center; gap: 14px; margin-bottom: 18px; }
-    .app-head img { width: 60px; height: 60px; border-radius: 16px; object-fit: cover; }
+    .app-head {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      margin-bottom: 18px;
+    }
+    .app-head img {
+      width: 60px;
+      height: 60px;
+      border-radius: 16px;
+      object-fit: cover;
+    }
     h1 { margin: 0; font-size: 24px; }
     .sub { margin: 4px 0 0; color: #cbd5e1; font-size: 14px; }
     .panel {
@@ -42,7 +52,18 @@
       padding: 16px;
       margin-top: 14px;
     }
-    .label { font-size: 13px; font-weight: 700; color: #a5b4fc; text-transform: uppercase; letter-spacing: 0.04em; }
+    .label {
+      font-size: 13px;
+      font-weight: 700;
+      color: #a5b4fc;
+      letter-spacing: 0.02em;
+    }
+    .tip {
+      margin: 8px 0 0;
+      color: #e2e8f0;
+      font-size: 14px;
+      line-height: 1.6;
+    }
     .btn {
       display: block;
       width: 100%;
@@ -51,60 +72,75 @@
       border: 0;
       border-radius: 12px;
       background: #4f46e5;
-      color: #fff;
+      color: #ffffff;
       font-size: 15px;
       font-weight: 700;
       text-align: center;
       text-decoration: none;
       cursor: pointer;
     }
-    .btn-secondary { background: #334155; }
-    ol { margin: 10px 0 0; padding-left: 20px; color: #e2e8f0; font-size: 14px; line-height: 1.6; }
-    .note { margin-top: 14px; color: #94a3b8; font-size: 12px; line-height: 1.5; }
-    .status { margin-top: 10px; color: #a5b4fc; font-size: 12px; min-height: 16px; }
+    .btn-secondary {
+      background: #334155;
+    }
+    ol {
+      margin: 12px 0 0;
+      padding-right: 20px;
+      color: #e2e8f0;
+      font-size: 14px;
+      line-height: 1.7;
+    }
+    .note {
+      margin-top: 12px;
+      color: #94a3b8;
+      font-size: 12px;
+      line-height: 1.6;
+    }
+    .status {
+      margin-top: 8px;
+      color: #a5b4fc;
+      font-size: 12px;
+      min-height: 18px;
+      direction: ltr;
+      text-align: center;
+    }
   </style>
 </head>
 <body>
   <main class="card">
     <div class="app-head">
-      <img src="./apple-touch-icon.png" alt="StudyTime icon" />
+      <img src="./apple-touch-icon.png" alt="أيقونة StudyTime" />
       <div>
         <h1>StudyTime</h1>
-        <p class="sub">UOKCOM Study Timer &amp; Goals</p>
+        <p class="sub">مؤقت الدراسة والأهداف — UOKCOM</p>
       </div>
     </div>
 
-    <section id="telegram-ios-panel" class="panel" style="display:none;">
-      <div class="label">Open in Safari First</div>
-      <p class="note" style="margin-top:8px;">
-        Telegram&apos;s built-in browser can show a white screen on iOS/iPadOS. Open StudyTime in <strong>Safari</strong> to use it or add it to your Home Screen.
-      </p>
-      <a class="btn" href="https://studytime2004.github.io/studytime-app/" target="_blank" rel="noopener noreferrer">
-        Open StudyTime in Safari
-      </a>
-      <button id="copy-link-btn" class="btn btn-secondary" type="button">Copy App Link</button>
-      <div id="copy-status" class="status"></div>
-      <ol>
-        <li>Tap <strong>&hellip;</strong> &rarr; <strong>Open in Safari</strong> (or use the button above).</li>
-        <li>In Safari, tap <strong>Share</strong> &rarr; <strong>Add to Home Screen</strong> &rarr; <strong>Add</strong>.</li>
-      </ol>
-    </section>
-
     <section id="android-panel" class="panel">
-      <div class="label">Android</div>
+      <div class="label">أندرويد (Android)</div>
       <a class="btn" href="https://github.com/STUDYTIME2004/studytime-app/releases/download/v2/app-debug.apk" download="app-debug.apk">
-        Download APK (app-debug.apk)
+        تحميل التطبيق (app-debug.apk)
       </a>
-      <p class="note">After downloading, open <strong>app-debug.apk</strong> and tap <strong>Install</strong>.</p>
+      <p class="note">بعد اكتمال التحميل، افتح ملف <strong>app-debug.apk</strong> من الإشعارات أو مدير الملفات واضغط <strong>تثبيت</strong>.</p>
     </section>
 
     <section id="ios-panel" class="panel">
-      <div class="label">iPhone &amp; iPad (Safari)</div>
-      <a class="btn" href="https://studytime2004.github.io/studytime-app/">Open StudyTime App</a>
+      <div class="label">آيفون وآيباد (iPhone &amp; iPad)</div>
+      <p class="tip">
+        ننصح بإضافة <strong>StudyTime</strong> إلى الشاشة الرئيسية ليعمل كتطبيق مستقل:
+      </p>
+      <a class="btn" href="https://studytime2004.github.io/studytime-app/" target="_blank" rel="noopener noreferrer">
+        فتح StudyTime في سفاري (Safari)
+      </a>
+      <button id="copy-link-btn" class="btn btn-secondary" type="button">
+        نسخ رابط التطبيق
+      </button>
+      <div id="copy-status" class="status"></div>
       <ol>
-        <li>Tap <strong>Open StudyTime App</strong> if it does not open automatically.</li>
-        <li>On the app page in Safari, tap <strong>Share</strong> &rarr; <strong>Add to Home Screen</strong> &rarr; <strong>Add</strong>.</li>
+        <li>افتح الرابط أعلاه في متصفح <strong>Safari</strong> (إذا كنت داخل تيليغرام، اضغط <strong>...</strong> ثم <strong>فتح في Safari</strong>).</li>
+        <li>بعد تحميل صفحة التطبيق، اضغط زر <strong>مشاركة (Share)</strong>.</li>
+        <li>اختر <strong>إضافة إلى الشاشة الرئيسية (Add to Home Screen)</strong> ثم اضغط <strong>إضافة</strong>.</li>
       </ol>
+      <p class="note">مهم: نفّذ خطوة الإضافة إلى الشاشة الرئيسية من داخل صفحة التطبيق نفسها وليس من هذه الصفحة.</p>
     </section>
   </main>
 
@@ -114,11 +150,9 @@
       const ua = navigator.userAgent || "";
       const isIOS = /iPhone|iPad|iPod/i.test(ua) || (navigator.platform === "MacIntel" && navigator.maxTouchPoints > 1);
       const isAndroid = /Android/i.test(ua);
-      const isTelegram = /Telegram/i.test(ua) || Boolean(window.TelegramWebviewProxy);
 
       const androidPanel = document.getElementById("android-panel");
       const iosPanel = document.getElementById("ios-panel");
-      const telegramIOSPanel = document.getElementById("telegram-ios-panel");
       const copyBtn = document.getElementById("copy-link-btn");
       const copyStatus = document.getElementById("copy-status");
 
@@ -135,14 +169,6 @@
 
       if (isIOS && !isAndroid) {
         androidPanel.style.display = "none";
-        if (isTelegram) {
-          iosPanel.style.display = "none";
-          telegramIOSPanel.style.display = "block";
-          return;
-        }
-        setTimeout(function () {
-          window.location.href = APP_URL;
-        }, 400);
       } else if (isAndroid && !isIOS) {
         iosPanel.style.display = "none";
       }
