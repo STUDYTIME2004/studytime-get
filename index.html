@@ -117,10 +117,18 @@
 
     <section id="android-panel" class="panel">
       <div class="label">أندرويد (Android)</div>
-      <a class="btn" href="https://github.com/STUDYTIME2004/studytime-app/releases/download/v2/app-debug.apk" download="app-debug.apk">
+      <a
+        id="android-download-btn"
+        class="btn"
+        href="https://github.com/STUDYTIME2004/studytime-app/releases/latest/download/app-debug.apk"
+        download="app-debug.apk"
+      >
         تحميل التطبيق (app-debug.apk)
       </a>
-      <p class="note">بعد اكتمال التحميل، افتح ملف <strong>app-debug.apk</strong> من الإشعارات أو مدير الملفات واضغط <strong>تثبيت</strong>.</p>
+      <div id="apk-meta" class="status">latest</div>
+      <p class="note">
+        بعد اكتمال التحميل، افتح ملف <strong id="apk-filename-note">app-debug.apk</strong> من الإشعارات أو مدير الملفات واضغط <strong>تثبيت</strong>.
+      </p>
     </section>
 
     <section id="ios-panel" class="panel">
@@ -147,14 +155,24 @@
   <script>
     (function () {
       const APP_URL = "https://studytime2004.github.io/studytime-app/";
+      const LATEST_APK_URL = "https://github.com/STUDYTIME2004/studytime-app/releases/latest/download/app-debug.apk";
+      const LATEST_RELEASE_API = "https://api.github.com/repos/STUDYTIME2004/studytime-app/releases/latest";
+
       const ua = navigator.userAgent || "";
       const isIOS = /iPhone|iPad|iPod/i.test(ua) || (navigator.platform === "MacIntel" && navigator.maxTouchPoints > 1);
       const isAndroid = /Android/i.test(ua);
 
       const androidPanel = document.getElementById("android-panel");
       const iosPanel = document.getElementById("ios-panel");
+      const androidBtn = document.getElementById("android-download-btn");
+      const apkMeta = document.getElementById("apk-meta");
+      const apkFilenameNote = document.getElementById("apk-filename-note");
       const copyBtn = document.getElementById("copy-link-btn");
       const copyStatus = document.getElementById("copy-status");
+
+      if (androidBtn) {
+        androidBtn.href = LATEST_APK_URL;
+      }
 
       if (copyBtn) {
         copyBtn.addEventListener("click", async function () {
@@ -172,6 +190,30 @@
       } else if (isAndroid && !isIOS) {
         iosPanel.style.display = "none";
       }
+
+      fetch(LATEST_RELEASE_API, { headers: { Accept: "application/vnd.github+json" } })
+        .then(function (res) { return res.ok ? res.json() : null; })
+        .then(function (data) {
+          if (!data || !Array.isArray(data.assets)) return;
+          const apk = data.assets.find(function (a) { return a.name === "app-debug.apk"; })
+            || data.assets.find(function (a) { return /\.apk$/i.test(a.name || ""); });
+          if (!apk) return;
+
+          if (androidBtn) {
+            androidBtn.href = apk.browser_download_url || LATEST_APK_URL;
+            androidBtn.download = apk.name;
+            androidBtn.textContent = "تحميل التطبيق (" + apk.name + ")";
+          }
+          if (apkFilenameNote) {
+            apkFilenameNote.textContent = apk.name;
+          }
+          if (apkMeta) {
+            const sizeMb = typeof apk.size === "number" ? (apk.size / (1024 * 1024)).toFixed(1) + " MB" : "";
+            const tag = data.tag_name || "latest";
+            apkMeta.textContent = sizeMb ? (tag + " · " + sizeMb) : tag;
+          }
+        })
+        .catch(function () {});
     })();
   </script>
 </body>
