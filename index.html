@@ -90,18 +90,20 @@
 
     <section id="ios-panel" class="panel">
       <div class="label">iPhone &amp; iPad (Safari)</div>
+      <a class="btn" href="https://studytime2004.github.io/studytime-app/">
+        Open StudyTime App
+      </a>
       <ol>
-        <li>Open this link in <strong>Safari</strong>.</li>
-        <li>Tap the <strong>Share</strong> button.</li>
-        <li>Tap <strong>Add to Home Screen</strong>.</li>
-        <li>Tap <strong>Add</strong>.</li>
+        <li>Tap <strong>Open StudyTime App</strong> above so Safari opens the app page.</li>
+        <li>Tap <strong>Share</strong> → <strong>Add to Home Screen</strong> → <strong>Add</strong>.</li>
       </ol>
-      <p class="note">StudyTime will appear on your Home Screen as a standalone app icon.</p>
+      <p class="note">Saving from the app page makes the Home Screen icon open the app, not this download page.</p>
     </section>
   </main>
 
   <script>
     (function () {
+      const APP_URL = "https://studytime2004.github.io/studytime-app/";
       const ua = navigator.userAgent || "";
       const isIOS = /iPhone|iPad|iPod/i.test(ua) || (navigator.platform === "MacIntel" && navigator.maxTouchPoints > 1);
       const isAndroid = /Android/i.test(ua);
@@ -110,6 +112,7 @@
 
       if (isIOS && !isAndroid) {
         androidPanel.style.display = "none";
+        window.location.replace(APP_URL);
       } else if (isAndroid && !isIOS) {
         iosPanel.style.display = "none";
       }
