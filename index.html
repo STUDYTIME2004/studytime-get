@@ -90,12 +90,12 @@
 
     <section id="ios-panel" class="panel">
       <div class="label">iPhone &amp; iPad (Safari)</div>
-      <a class="btn" href="https://studytime2004.github.io/studytime-app/">
+      <a id="ios-open-btn" class="btn" href="https://studytime2004.github.io/studytime-app/">
         Open StudyTime App
       </a>
       <ol>
-        <li>Tap <strong>Open StudyTime App</strong> above so Safari opens the app page.</li>
-        <li>Tap <strong>Share</strong> → <strong>Add to Home Screen</strong> → <strong>Add</strong>.</li>
+        <li>Tap <strong>Open StudyTime App</strong> if it does not open automatically.</li>
+        <li>In Safari on the app page, tap <strong>Share</strong> → <strong>Add to Home Screen</strong> → <strong>Add</strong>.</li>
       </ol>
       <p class="note">Saving from the app page makes the Home Screen icon open the app, not this download page.</p>
     </section>
@@ -112,7 +112,9 @@
 
       if (isIOS && !isAndroid) {
         androidPanel.style.display = "none";
-        window.location.replace(APP_URL);
+        setTimeout(function () {
+          window.location.href = APP_URL;
+        }, 400);
       } else if (isAndroid && !isIOS) {
         iosPanel.style.display = "none";
       }
