@@ -1,0 +1,119 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <title>Get StudyTime</title>
+  <meta name="theme-color" content="#4f46e5" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <meta name="apple-mobile-web-app-title" content="StudyTime" />
+  <link rel="manifest" href="./manifest.webmanifest" />
+  <link rel="apple-touch-icon" sizes="180x180" href="./icon-192.png" />
+  <style>
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+      font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      background: #0f172a;
+      color: #f8fafc;
+    }
+    .card {
+      width: 100%;
+      max-width: 440px;
+      background: #1e293b;
+      border: 1px solid #334155;
+      border-radius: 22px;
+      padding: 24px;
+    }
+    .app-head {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      margin-bottom: 18px;
+    }
+    .app-head img {
+      width: 60px;
+      height: 60px;
+      border-radius: 16px;
+      object-fit: cover;
+    }
+    h1 { margin: 0; font-size: 24px; }
+    .sub { margin: 4px 0 0; color: #cbd5e1; font-size: 14px; }
+    .panel {
+      background: #0f172a;
+      border: 1px solid #334155;
+      border-radius: 16px;
+      padding: 16px;
+      margin-top: 14px;
+    }
+    .label { font-size: 13px; font-weight: 700; color: #a5b4fc; text-transform: uppercase; letter-spacing: 0.04em; }
+    .btn {
+      display: block;
+      width: 100%;
+      margin-top: 12px;
+      padding: 14px 16px;
+      border-radius: 12px;
+      background: #4f46e5;
+      color: #ffffff;
+      font-size: 15px;
+      font-weight: 700;
+      text-align: center;
+      text-decoration: none;
+    }
+    ol { margin: 10px 0 0; padding-left: 20px; color: #e2e8f0; font-size: 14px; line-height: 1.6; }
+    .note { margin-top: 14px; color: #94a3b8; font-size: 12px; line-height: 1.5; }
+  </style>
+</head>
+<body>
+  <main class="card">
+    <div class="app-head">
+      <img src="./icon-192.png" alt="StudyTime icon" />
+      <div>
+        <h1>StudyTime</h1>
+        <p class="sub">UOKCOM Study Timer &amp; Goals</p>
+      </div>
+    </div>
+
+    <section id="android-panel" class="panel">
+      <div class="label">Android</div>
+      <a class="btn" href="https://github.com/STUDYTIME2004/studytime-app/releases/download/v2/app-debug.apk" download="app-debug.apk">
+        Download APK (app-debug.apk)
+      </a>
+      <p class="note">After downloading, open <strong>app-debug.apk</strong> from your notifications or Files app and tap <strong>Install</strong>.</p>
+    </section>
+
+    <section id="ios-panel" class="panel">
+      <div class="label">iPhone &amp; iPad (Safari)</div>
+      <ol>
+        <li>Open this link in <strong>Safari</strong>.</li>
+        <li>Tap the <strong>Share</strong> button.</li>
+        <li>Tap <strong>Add to Home Screen</strong>.</li>
+        <li>Tap <strong>Add</strong>.</li>
+      </ol>
+      <p class="note">StudyTime will appear on your Home Screen as a standalone app icon.</p>
+    </section>
+  </main>
+
+  <script>
+    (function () {
+      const ua = navigator.userAgent || "";
+      const isIOS = /iPhone|iPad|iPod/i.test(ua) || (navigator.platform === "MacIntel" && navigator.maxTouchPoints > 1);
+      const isAndroid = /Android/i.test(ua);
+      const androidPanel = document.getElementById("android-panel");
+      const iosPanel = document.getElementById("ios-panel");
+
+      if (isIOS && !isAndroid) {
+        androidPanel.style.display = "none";
+      } else if (isAndroid && !isIOS) {
+        iosPanel.style.display = "none";
+      }
+    })();
+  </script>
+</body>
+</html>
